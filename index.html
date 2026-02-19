@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fruit Freshness & Price Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script>
+        function startWebcam() {
+            document.getElementById('webcam-frame').src = '/video_feed';
+            document.getElementById('start-btn').disabled = true;
+            document.getElementById('stop-btn').disabled = false;
+        }
+
+        function stopWebcam() {
+            document.getElementById('webcam-frame').src = '';
+            document.getElementById('start-btn').disabled = false;
+            document.getElementById('stop-btn').disabled = true;
+        }
+
+        function showFileName(input) {
+            const fileInfo = document.getElementById('file-info');
+            const analyzeBtn = document.getElementById('analyze-btn');
+
+            const isFileSelected = input.files.length > 0;
+
+            if (isFileSelected) {
+                fileInfo.textContent = "✅ File chosen: " + input.files[0].name;
+                analyzeBtn.style.display = 'inline-block';
+            } else {
+                fileInfo.textContent = "";
+                analyzeBtn.style.display = 'none';
+            }
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Fruit Freshness & Price Predictor</h1>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="card upload-section">
+                <h2>⬆️ Upload Image or Video</h2>
+                <form action="/upload" method="POST" enctype="multipart/form-data" class="upload-form">
+
+                    <!-- ⭐ Region selection removed — Pune-only pricing enabled ⭐ -->
+
+                    <label class="custom-file-upload">
+                        <input type="file" name="file" accept="image/*,video/*" onchange="showFileName(this)">
+                        Choose Image/Video File
+                    </label>
+
+                    <p id="file-info"></p>
+                    <button type="submit" id="analyze-btn" class="btn" style="display:none;">Analyze & Predict Price</button>
+                </form>
+            </section>
+
+            <section class="card webcam-section">
+                <h2>🎥 Live Webcam Detection</h2>
+                <p>Price prediction is currently only available for uploaded images/videos.</p>
+                <div class="button-group">
+                    <button id="start-btn" onclick="startWebcam()" class="btn start">Start Webcam</button>
+                    <button id="stop-btn" onclick="stopWebcam()" class="btn stop" disabled>Stop Webcam</button>
+                </div>
+                <div class="webcam-container">
+                    <img id="webcam-frame" src="" alt="Webcam Feed">
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 Fruit Freshness Detector | Powered by YOLOv8 & Flask</p>
+    </footer>
+</body>
+</html>
