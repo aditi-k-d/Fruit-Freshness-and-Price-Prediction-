@@ -1,0 +1,160 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f1f8f4;
+    margin: 0;
+    padding: 0;
+    color: #1b5e20;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: #4caf50;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+    font-size: 1.8em;
+    margin: 10px 0;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    flex: 1 1 45%;
+    min-width: 300px;
+    text-align: center;
+}
+
+h2 {
+    color: #2e7d32;
+    margin-bottom: 20px;
+}
+
+.custom-file-upload {
+    background-color: #43a047;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    display: inline-block;
+    font-weight: 600;
+}
+
+.custom-file-upload input {
+    display: none;
+}
+
+#file-info {
+    margin-top: 12px;
+    font-size: 0.95em;
+    color: #2e7d32;
+    font-weight: 500;
+}
+
+.btn {
+    margin-top: 15px;
+    background-color: #388e3c;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #2e7d32;
+}
+
+.btn:disabled {
+    background-color: #a5d6a7;
+    cursor: not-allowed;
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+/* ✅ Properly Centered and Large Webcam Feed */
+.webcam-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.webcam-container img {
+    width: 95%;
+    max-width: 900px;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+/* ✅ Make uploaded image/video display centered */
+.result-media {
+    display: block;
+    margin: 30px auto;
+    width: 90%;
+    max-width: 800px;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+footer {
+    background-color: #4caf50;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 0.9em;
+}
+
+.result-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    min-height: 80vh;
+}
+
+.back-btn {
+    background-color: #43a047;
+    margin-top: 25px;
+    padding: 12px 28px;
+    border-radius: 25px;
+    font-weight: 600;
+}
+
+.back-btn:hover {
+    background-color: #2e7d32;
+}
