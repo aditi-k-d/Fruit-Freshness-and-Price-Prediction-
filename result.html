@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>✅ Prediction Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .price-result {
+            margin-top: 20px;
+            padding: 15px;
+            border: 2px solid #4CAF50;
+            border-radius: 8px;
+            background-color: #e8f5e9;
+            text-align: left;
+        }
+
+        .price-result p {
+            margin: 5px 0;
+            font-size: 1.1em;
+        }
+
+        .price-result strong {
+            display: inline-block;
+            min-width: 150px;
+        }
+
+        .price-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>✅ Prediction Results</h1>
+    </header>
+
+    <main>
+        <div class="result-container">
+            <div class="card">
+                <h2>🔍 Object Detection & Quality Analysis</h2>
+
+                {% if annotated_filename.lower().endswith(('.jpg', '.jpeg', '.png')) %}
+                    <img src="{{ url_for('uploaded_file', filename=annotated_filename) }}" 
+                         alt="Annotated Image" class="result-media">
+                {% elif annotated_filename.lower().endswith(('.mp4', '.avi', '.mov', '.mkv')) %}
+                    <video class="result-media" controls>
+                        <source src="{{ url_for('uploaded_file', filename=annotated_filename) }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                {% endif %}
+
+                <div class="price-result">
+                    <h3>💰 Price & Quality Summary</h3>
+
+                    {% if quality_counts %}
+                        <p><strong>Detected Categories:</strong></p>
+                        {% for quality, count in quality_counts.items() %}
+                            <p>✔ {{ quality }} : {{ count }}</p>
+                        {% endfor %}
+                    {% else %}
+                        <p>No valid detections found.</p>
+                    {% endif %}
+
+                    <hr>
+
+                    {% if multi_prices %}
+                        <p><strong>Predicted Prices:</strong></p>
+                        {% for quality, price in multi_prices.items() %}
+                            <p>💲 {{ quality }} → <span class="price-value">{{ price | round(2) }} INR/Kg</span></p>
+                        {% endfor %}
+                    {% else %}
+                        <p>No price predictions available.</p>
+                    {% endif %}
+                </div>
+
+                <a href="{{ url_for('index') }}">
+                    <button class="btn back-btn">⬅ Predict Another Sample</button>
+                </a>
+
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 Fruit Freshness Detector | Powered by YOLOv8 & Flask</p>
+    </footer>
+</body>
+</html>
